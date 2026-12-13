@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+
+/* Tokens de design/LEIA-ME.md */
+@theme {
+  --font-sans: Figtree, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', Figtree, sans-serif;
+
+  --color-bg: #fbf6ec;
+  --color-surface: #ffffff;
+  --color-ink: #2b2724;
+  --color-muted: #685f57;
+  --color-line: #eadfcb;
+  --color-line-strong: #d8c8ac;
+  --color-line-option: #e3d6bf;
+  --color-sand: #f1e8d8;
+  --color-sun: #f5b82e;
+  --color-sun-soft: #fdf0cc;
+  --color-switch: #e9a514;
+  --color-orange: #ee8a3c;
+  --color-orange-soft: #fde6d0;
+  --color-orange-ink: #9a4a10;
+  --color-green: #3f8f55;
+  --color-green-soft: #e2f1e2;
+  --color-green-ink: #2c6b3d;
+  --color-red-soft: #fbe3df;
+  --color-red-ink: #a3261c;
+  --color-cell-ok: #cfe8d2;
+  --color-cell-need: #fad3ae;
+  --color-cell-none: #e7e2da;
+  --color-pin-energia: #e0a000;
+  --color-pin-energia-ink: #7a5500;
+  --color-pin-agua: #3b82b5;
+  --color-pin-agua-ink: #245f87;
+  --color-pin-farmacia: #3f8f55;
+  --color-pin-farmacia-ink: #2c6b3d;
+  --color-pin-abrigo: #ee8a3c;
+  --color-pin-abrigo-ink: #9a4a10;
+
+  --radius-pilula: 999px;
+  --radius-secao: 24px;
+  --radius-secao-sm: 22px;
+  --radius-card: 20px;
+  --radius-card-sm: 18px;
+  --radius-botao: 16px;
+  --radius-campo: 14px;
+  --radius-icone: 12px;
+}
+
+@layer base {
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    /* os mockups não definem altura de linha; o reset do Tailwind usaria 1.5 */
+    line-height: normal;
+  }
+  a {
+    color: var(--color-orange-ink);
+  }
+  a:hover {
+    color: #6e340b;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Estilos do <helmet> dos mockups que não cabem em classes utilitárias */
+@layer components {
+  /* interruptor: <input type="checkbox" className="sw"> */
+  .sw {
+    appearance: none;
+    position: relative;
+    flex-shrink: 0;
+    width: 56px;
+    height: 34px;
+    margin: 0;
+    border-radius: 999px;
+    background: #d9cfc0;
+    cursor: pointer;
+  }
+  .sw::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  }
+  .sw:checked {
+    background: var(--color-switch);
+  }
+  .sw:checked::after {
+    left: 25px;
+  }
+  /* tabela com cantos arredondados */
+  .t {
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: clip;
+  }
+}
+/* fora da camada para vencer as bordas definidas nas células */
+.t tbody tr:last-child :is(td, th) {
+  border-bottom: 0;
+}
