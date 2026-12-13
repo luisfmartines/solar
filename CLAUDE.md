@@ -1,17 +1,21 @@
 # Solar
 
-Protótipo de hackathon, tema "apagão solar" (tempestade solar que derruba energia e internet).
+Protótipo de hackathon, tema "apagão solar" (tempestade solar que derruba energia e internet). O app fala com o gestor e os cuidadores de uma casa de idosos (ILPI) num apagão solar de ~10 dias. Plano completo: `docs/plano-idosos.md`.
 
 ## Projeto
-- Web app responsivo com 4 abas: Missão Solar (`src/abas/missao`), Meu Plano (`src/abas/plano`), Bairro (`src/abas/bairro`), Vizinho (`src/abas/vizinho`).
+- Web app responsivo com 3 abas: Missão Solar (`src/abas/missao`), Plano da Casa (`src/abas/plano`), Bairro (`src/abas/bairro`).
+- `src/casa/`: código compartilhado pelas abas 1 e 2 (dados da casa, Supabase, fila offline, cálculo e protocolo).
+- A aba Vizinho (`src/abas/vizinho`) está de saída: serve de origem para `src/casa/` e para a Ronda, e só é apagada no Prompt 9 do plano.
 - Stack: React + Vite + TypeScript + Tailwind CSS v4 (`@tailwindcss/vite`) + react-router-dom.
 
 ## Regras
 - Fonte da verdade visual: os arquivos `design/*.dc.html`. Cada tela deve ficar EXATAMENTE igual ao arquivo correspondente: layout, cores, fontes, tamanhos, espaçamentos, raios, textos e ícones (copie os SVGs inline dos arquivos). Os `.dc.html` são mockups estáticos: converta para componentes React + Tailwind, sem usar `support.js`, `<x-dc>` ou `<helmet>`.
 - O que não existe nas telas segue `design/LEIA-ME.md` (seção "Navegação: o que falta") e reaproveita componentes e tokens que já existem. Nunca invente estilo novo.
+- Telas novas reaproveitam os layouts dos mockups indicados em docs/plano-idosos.md; nenhum estilo novo. Nelas, textos e conteúdo vêm do plano.
+- Nunca guardar nome de residente: quartos são identificados só por número.
 - Os mockups têm altura fixa; no app, só a área de conteúdo rola.
 - Todo texto em português do Brasil.
-- Abas 1, 2 e 3 salvam dados só no localStorage, por `src/lib/storage.ts`. Só a aba 4 usa Supabase.
+- As abas 1 e 2 usam o Supabase com fila offline, pelo código em `src/casa/`. A aba 3 salva só no localStorage, por `src/lib/storage.ts`.
 - Arquivos compartilhados (`App.tsx`, `src/components`, `src/lib/storage.ts`, `src/lib/checklist.ts`, `src/index.css`) só mudam se o usuário pedir.
 - Não instale bibliotecas sem perguntar ao usuário.
 - Toda aba entregue tem que funcionar de ponta a ponta: todos os botões levam a algum lugar ou fazem algo.

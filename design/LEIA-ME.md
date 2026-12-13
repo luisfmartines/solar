@@ -1,5 +1,28 @@
 # Design do Solar — referência para o Claude Code
 
+> **Atenção: o app mudou para casas de idosos (`docs/plano-idosos.md`).**
+> As telas 1-2, 1-3, 2-2 (checklist), 4-2 (QR) e a aba Vizinho (4-1 a 4-6) deixaram de existir como telas e servem só de
+> referência de layout. Onde este arquivo e o plano discordarem sobre telas, textos ou navegação, vale o plano; as cores,
+> fontes e medidas daqui continuam valendo.
+>
+> Mapa das telas antigas para as telas novas da aba 2 (Plano da Casa). Os números se repetem: o arquivo `2-2-checklist`
+> não é a tela nova 2-2.
+>
+> | Layout de origem | Tela nova |
+> | --- | --- |
+> | Cadastro do Vizinho (`src/abas/vizinho/Cadastro.tsx`, sem mockup) | 2-0 Entrar |
+> | 2-1 calculadora + 2-2 (só os contatos) | 2-1 Plano da Casa |
+> | 4-2 (grade de apartamentos) / `EscolherApto` do Vizinho | 2-2 Quartos |
+> | 2-1 (steppers) + 3-3 (aviso) | 2-3 Ficha do quarto |
+> | 2-3 cartão de geladeira | 2-4 Plano de Contingência A4 |
+> | 4-1 início do Vizinho | 2-5 Ronda |
+> | 4-2 sem o QR | 2-6 Escolher quarto |
+> | 4-3 como foi | 2-7 Como foi? |
+> | 4-4 registro salvo | 2-8 Ronda salva |
+> | 4-6 painel | /painel Painel da casa |
+>
+> Os blocos reaproveitados na aba 1 estão na seção "Aba 1" do plano.
+
 Estes 16 arquivos `.dc.html` são as telas exportadas do Claude Design (canvas "Solar — protótipo do app").
 São mockups estáticos com HTML e estilos inline. Use-os como fonte EXATA de layout, cores, fontes,
 tamanhos, espaçamentos, textos e ícones SVG. Não use o `support.js` nem as tags `<x-dc>`/`<helmet>`: converta o
