@@ -45,13 +45,6 @@ export const IconeMapa = ({ tamanho }: Props) => (
   </Icone>
 )
 
-export const IconePredio = ({ tamanho }: Props) => (
-  <Icone tamanho={tamanho}>
-    <rect x="5" y="3" width="14" height="18" rx="1.5" />
-    <path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M11 21v-3h2v3" />
-  </Icone>
-)
-
 export const IconeCelular = ({ tamanho }: Props) => (
   <Icone tamanho={tamanho}>
     <rect x="7" y="2.5" width="10" height="19" rx="2" />

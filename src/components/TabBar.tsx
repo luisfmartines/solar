@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom'
 import type { Aba } from '../lib/abas'
-import { IconeMapa, IconePlano, IconePredio, IconeSol } from './icones'
+import { IconeMapa, IconePlano, IconeSol } from './icones'
 
 const ITENS = [
   { aba: 'missao', rotulo: 'Missão Solar', Icone: IconeSol },
   { aba: 'plano', rotulo: 'Plano da Casa', Icone: IconePlano },
   { aba: 'bairro', rotulo: 'Bairro', Icone: IconeMapa },
-  { aba: 'vizinho', rotulo: 'Vizinho', Icone: IconePredio },
 ] as const
 
 type Props = { aba: Aba; variante: 'celular' | 'cheia' }
@@ -38,7 +37,7 @@ export default function TabBar({ aba: abaAtiva, variante }: Props) {
   return (
     <nav
       aria-label="Abas do app"
-      className="grid shrink-0 grid-cols-4 gap-0.5 border-t border-line bg-surface px-1.5 pt-2 pb-3.5"
+      className="grid shrink-0 grid-cols-3 gap-0.5 border-t border-line bg-surface px-1.5 pt-2 pb-3.5"
     >
       {ITENS.map(({ aba, rotulo, Icone }) => {
         const ativa = aba === abaAtiva

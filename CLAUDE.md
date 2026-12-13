@@ -5,7 +5,7 @@ Protótipo de hackathon, tema "apagão solar" (tempestade solar que derruba ener
 ## Projeto
 - Web app responsivo com 3 abas: Missão Solar (`src/abas/missao`), Plano da Casa (`src/abas/plano`), Bairro (`src/abas/bairro`).
 - `src/casa/`: código compartilhado pelas abas 1 e 2 (dados da casa, Supabase, fila offline, cálculo e protocolo).
-- A aba Vizinho (`src/abas/vizinho`) está de saída: serve de origem para `src/casa/` e para a Ronda, e só é apagada no Prompt 9 do plano.
+- A antiga aba Vizinho foi removida: `?aba=vizinho` abre o Plano da Casa, e os arquivos `design/4-*.dc.html` servem só de referência de layout para a Ronda e o Painel.
 - Stack: React + Vite + TypeScript + Tailwind CSS v4 (`@tailwindcss/vite`) + react-router-dom.
 
 ## Regras

@@ -4,7 +4,6 @@ import Bairro from './abas/bairro/Bairro'
 import Missao from './abas/missao/Missao'
 import Painel from './abas/plano/Painel'
 import Plano from './abas/plano/Plano'
-import Vizinho from './abas/vizinho/Vizinho'
 import AppShell from './components/AppShell'
 import { lerAba, type Aba } from './lib/abas'
 
@@ -12,7 +11,6 @@ const PAGINAS: Record<Aba, ComponentType> = {
   missao: Missao,
   plano: Plano,
   bairro: Bairro,
-  vizinho: Vizinho,
 }
 
 function Inicio() {
