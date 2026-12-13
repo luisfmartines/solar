@@ -2,8 +2,8 @@ import type { ComponentType } from 'react'
 import { Navigate, Route, Routes, useSearchParams } from 'react-router-dom'
 import Bairro from './abas/bairro/Bairro'
 import Missao from './abas/missao/Missao'
+import Painel from './abas/plano/Painel'
 import Plano from './abas/plano/Plano'
-import Painel from './abas/vizinho/Painel'
 import Vizinho from './abas/vizinho/Vizinho'
 import AppShell from './components/AppShell'
 import { lerAba, type Aba } from './lib/abas'
@@ -33,7 +33,7 @@ export default function App() {
       <Route
         path="/painel"
         element={
-          <AppShell aba="vizinho" sempreTelaCheia>
+          <AppShell aba="plano" sempreTelaCheia>
             <Painel />
           </AppShell>
         }
