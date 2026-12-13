@@ -123,3 +123,39 @@ export const IconeImpressora = ({ tamanho }: Props) => (
     <path d="M7 14h10v7H7z" />
   </Icone>
 )
+
+/** Ícone da visita do Vizinho, usado na ronda de rotina. */
+export const IconeRonda = ({ tamanho }: Props) => (
+  <Icone tamanho={tamanho}>
+    <path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18" />
+    <path d="M14.5 12h.01" />
+  </Icone>
+)
+
+/** Galão de diesel, igual ao da Rede de ajuda. */
+export const IconeDiesel = ({ tamanho }: Props) => (
+  <Icone tamanho={tamanho}>
+    <path d="M6 3h8l4 4v14H6zM9 3v3h4M12 11c1.5 2 2.5 3.2 2.5 4.5a2.5 2.5 0 0 1-5 0c0-1.3 1-2.5 2.5-4.5z" />
+  </Icone>
+)
+
+/** Cilindro de oxigênio, igual ao do mapa e da Rede de ajuda. */
+export const IconeCilindro = ({ tamanho }: Props) => (
+  <Icone tamanho={tamanho}>
+    <path d="M9 7h6v13H9zM10 7V4h4v3" />
+  </Icone>
+)
+
+/** Seta do "Voltar", igual à do Vizinho. */
+export const IconeSetaEsquerda = ({ tamanho }: Props) => (
+  <Icone tamanho={tamanho}>
+    <path d="M15 6l-6 6 6 6" />
+  </Icone>
+)
+
+/** Escudo do aviso de 3-3. */
+export const IconeEscudo = ({ tamanho }: Props) => (
+  <Icone tamanho={tamanho}>
+    <path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z" />
+  </Icone>
+)
