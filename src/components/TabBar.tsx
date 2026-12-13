@@ -4,7 +4,7 @@ import { IconeMapa, IconePlano, IconePredio, IconeSol } from './icones'
 
 const ITENS = [
   { aba: 'missao', rotulo: 'Missão Solar', Icone: IconeSol },
-  { aba: 'plano', rotulo: 'Meu Plano', Icone: IconePlano },
+  { aba: 'plano', rotulo: 'Plano da Casa', Icone: IconePlano },
   { aba: 'bairro', rotulo: 'Bairro', Icone: IconeMapa },
   { aba: 'vizinho', rotulo: 'Vizinho', Icone: IconePredio },
 ] as const
