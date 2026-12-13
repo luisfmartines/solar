@@ -9,30 +9,6 @@ export const IconePessoa = ({ tamanho }: Props) => (
   </Icone>
 )
 
-export const IconeCrianca = ({ tamanho }: Props) => (
-  <Icone tamanho={tamanho}>
-    <circle cx="12" cy="7" r="3" />
-    <path d="M8 21v-5a4 4 0 0 1 8 0v5M6 13l2 1M18 13l-2 1" />
-  </Icone>
-)
-
-export const IconePet = ({ tamanho }: Props) => (
-  <Icone tamanho={tamanho}>
-    <circle cx="6.5" cy="10" r="1.7" />
-    <circle cx="10" cy="6" r="1.7" />
-    <circle cx="14" cy="6" r="1.7" />
-    <circle cx="17.5" cy="10" r="1.7" />
-    <path d="M12 12c-3 0-5 3-5 5.2 0 1.8 1.6 2.3 3 1.8 1.2-.4 2.8-.4 4 0 1.4.5 3-.1 3-1.8C17 15 15 12 12 12z" />
-  </Icone>
-)
-
-export const IconeRemedio = ({ tamanho }: Props) => (
-  <Icone tamanho={tamanho}>
-    <path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l6-6a4.95 4.95 0 0 1 7 7z" />
-    <path d="M8.5 8.5l7 7" />
-  </Icone>
-)
-
 export const IconeMenos = ({ tamanho }: Props) => (
   <Icone tamanho={tamanho}>
     <path d="M5 12h14" />
@@ -42,12 +18,6 @@ export const IconeMenos = ({ tamanho }: Props) => (
 export const IconeMais = ({ tamanho }: Props) => (
   <Icone tamanho={tamanho}>
     <path d="M12 5v14M5 12h14" />
-  </Icone>
-)
-
-export const IconeX = ({ tamanho }: Props) => (
-  <Icone tamanho={tamanho}>
-    <path d="M6 6l12 12M18 6L6 18" />
   </Icone>
 )
 
@@ -79,13 +49,6 @@ export const IconeLanterna = ({ tamanho }: Props) => (
   <Icone tamanho={tamanho}>
     <path d="M7 3h10v4l-2 3v11H9V10L7 7z" />
     <path d="M12 13v3" />
-  </Icone>
-)
-
-export const IconeVela = ({ tamanho }: Props) => (
-  <Icone tamanho={tamanho}>
-    <rect x="9" y="10" width="6" height="11" rx="1" />
-    <path d="M12 10V8M12 3c1.5 1.6 2 2.6 2 3.4a2 2 0 0 1-4 0c0-.8.5-1.8 2-3.4z" />
   </Icone>
 )
 
@@ -124,7 +87,7 @@ export const IconeImpressora = ({ tamanho }: Props) => (
   </Icone>
 )
 
-/** Ícone da visita do Vizinho, usado na ronda de rotina. */
+/** Porta de 4-1, usada na ronda de rotina. */
 export const IconeRonda = ({ tamanho }: Props) => (
   <Icone tamanho={tamanho}>
     <path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18" />
@@ -146,7 +109,7 @@ export const IconeCilindro = ({ tamanho }: Props) => (
   </Icone>
 )
 
-/** Seta do "Voltar", igual à do Vizinho. */
+/** Seta do "Voltar". */
 export const IconeSetaEsquerda = ({ tamanho }: Props) => (
   <Icone tamanho={tamanho}>
     <path d="M15 6l-6 6 6 6" />

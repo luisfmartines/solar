@@ -49,7 +49,7 @@ export const IconeNuvemEnviar = ({ tamanho }: Props) => (
   </Icone>
 )
 
-/** Mural do Vizinho, usado no quadro do posto. */
+/** Mural de 4-1, usado no quadro do posto. */
 export const IconeQuadro = ({ tamanho }: Props) => (
   <Icone tamanho={tamanho}>
     <rect x="3" y="4" width="18" height="13" rx="1.5" />
