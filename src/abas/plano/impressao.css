@@ -1,0 +1,35 @@
+/* Plano de Contingência em A4 (2-4). Só vale quando o PlanoA4 está na página. */
+
+/* página nomeada: não muda a impressão das outras abas */
+@page plano-a4 {
+  size: A4;
+  margin: 0;
+}
+
+.plano-a4 {
+  page: plano-a4;
+}
+
+/* aberta, a folha fica no lugar do app, na tela e no papel */
+body:has(> .plano-a4) > #root {
+  display: none !important;
+}
+
+/* o plano passa de uma folha: repete a margem de 56px do mockup em cada página */
+.plano-a4-folha {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* no celular, a folha encolhe para caber na largura */
+@media screen and (width < 794px) {
+  .plano-a4-folha {
+    zoom: calc(100vw / 794px);
+  }
+}
+
+@media print {
+  body:has(> .plano-a4) {
+    background: #ffffff;
+  }
+}

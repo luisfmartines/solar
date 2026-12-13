@@ -1,59 +1,110 @@
-import { useEffect, useState } from 'react'
-import { BotaoPrincipal } from '../../components/ui'
-import { EVENTO_CHECKLIST, lerChecklist, salvarChecklist, type ItemChecklist } from '../../lib/checklist'
-import { useTelaCheia } from '../../lib/modo'
-import { lerPlano, salvarPlano, type DadosPlano } from './calculo'
-import Calculadora from './Calculadora'
-import CartaoGeladeira from './CartaoGeladeira'
-import Checklist from './Checklist'
-import { lerContatos, salvarContatos, type Contato } from './contatos'
-import { IconeImpressora } from './icones'
-import { sincronizarChecklist } from './itensPadrao'
-import ListaContatos from './ListaContatos'
+import { useState } from 'react'
+import { flushSync } from 'react-dom'
+import type { Casa, Vinculo } from '../../casa/dados'
+import { useCasa } from '../../casa/useCasa'
+import { salvarVinculo } from '../../casa/vinculo'
+import Coluna from './Coluna'
+import Entrar from './Entrar'
+import FichaQuarto from './FichaQuarto'
+import PlanoA4 from './PlanoA4'
+import PlanoCasa from './PlanoCasa'
+import Quartos from './Quartos'
+import Ronda from './ronda/Ronda'
+import SeletorVista, { type Vista } from './SeletorVista'
 
 export default function Plano() {
-  const telaCheia = useTelaCheia()
-  const [plano, setPlano] = useState(lerPlano)
-  const [contatos, setContatos] = useState(lerContatos)
-  const [itens, setItens] = useState(() => {
-    const lista = sincronizarChecklist(lerChecklist(), plano)
-    salvarChecklist(lista)
-    return lista
-  })
+  // salvarVinculo avisa o useCasa, que relê a casa e busca a versão do servidor
+  const dados = useCasa()
+  const { casa, papel } = dados
+  // casa recém-criada neste aparelho: abre direto na ficha do primeiro quarto
+  const [nova, setNova] = useState(false)
 
-  useEffect(() => {
-    const atualizar = () => setItens(lerChecklist())
-    window.addEventListener(EVENTO_CHECKLIST, atualizar)
-    return () => window.removeEventListener(EVENTO_CHECKLIST, atualizar)
-  }, [])
-
-  function mudarItens(lista: ItemChecklist[]) {
-    setItens(lista)
-    salvarChecklist(lista)
+  if (!casa || !papel) {
+    return (
+      <Coluna tela="entrar">
+        <Entrar
+          aoEntrar={(novaCasa, novoPapel, criada = false) => {
+            setNova(criada)
+            salvarVinculo({ casa: novaCasa, papel: novoPapel })
+          }}
+        />
+      </Coluna>
+    )
   }
 
-  function mudarPlano(mudanca: Partial<DadosPlano>) {
-    const novo = { ...plano, ...mudanca }
-    setPlano(novo)
-    salvarPlano(novo)
-    mudarItens(sincronizarChecklist(itens, novo))
+  // a key volta para a tela inicial do papel ao trocar de casa
+  return <NaCasa key={`${casa.id}-${papel}`} casa={casa} papel={papel} nova={nova} dados={dados} />
+}
+
+type Props = Vinculo & { nova: boolean; dados: ReturnType<typeof useCasa> }
+
+/** Telas 2-2, 2-3 e 2-4, abertas por cima do Plano. */
+type TelaAberta = { tela: 'quartos' } | { tela: 'a4' } | { tela: 'ficha'; numero: string }
+
+function NaCasa({ casa, papel, nova, dados }: Props) {
+  const [vista, setVista] = useState<Vista>(papel === 'gestor' ? 'plano' : 'ronda')
+  const [aberta, setAberta] = useState<TelaAberta | null>(
+    nova ? { tela: 'ficha', numero: casa.quartos[0].numero } : null,
+  )
+  const aoMudar = papel === 'gestor' ? (mudanca: Partial<Casa>) => dados.salvarCasa({ ...casa, ...mudanca }) : undefined
+  const abrirQuartos = () => setAberta({ tela: 'quartos' })
+
+  function gerarPlano() {
+    // a folha precisa estar na página antes de abrir a impressão
+    flushSync(() => setAberta({ tela: 'a4' }))
+    window.print()
   }
 
-  function mudarContatos(lista: Contato[]) {
-    setContatos(lista)
-    salvarContatos(lista)
+  if (aberta?.tela === 'a4') return <PlanoA4 casa={casa} aoVoltar={() => setAberta(null)} />
+
+  // se o quarto foi removido em outro aparelho, a ficha dá lugar à lista
+  const quarto = aberta?.tela === 'ficha' && casa.quartos.find((q) => q.numero === aberta.numero)
+  if (quarto) {
+    return (
+      <Coluna tela={`ficha-${quarto.numero}`}>
+        <FichaQuarto
+          key={quarto.numero}
+          quarto={quarto}
+          aoSalvar={
+            aoMudar &&
+            ((salvo) => {
+              aoMudar({ quartos: casa.quartos.map((q) => (q.numero === salvo.numero ? salvo : q)) })
+              abrirQuartos()
+            })
+          }
+          aoVoltar={abrirQuartos}
+        />
+      </Coluna>
+    )
   }
+
+  if (aberta) {
+    return (
+      <Coluna tela="quartos">
+        <Quartos
+          casa={casa}
+          aoMudar={aoMudar}
+          aoAbrir={(numero) => setAberta({ tela: 'ficha', numero })}
+          aoVoltar={() => setAberta(null)}
+        />
+      </Coluna>
+    )
+  }
+
+  const seletor = <SeletorVista vista={vista} aoMudar={setVista} />
+
+  if (vista === 'ronda') return <Ronda casa={casa} dados={dados} seletor={seletor} aoImprimir={gerarPlano} />
 
   return (
-    <div className={`flex flex-col gap-4 px-5 pb-5 ${telaCheia ? 'mx-auto max-w-[640px] pt-6' : 'pt-2'}`}>
-      <Calculadora plano={plano} aoMudar={mudarPlano} />
-      <Checklist itens={itens} aoMudar={mudarItens} />
-      <ListaContatos contatos={contatos} aoMudar={mudarContatos} />
-      <BotaoPrincipal tamanho="grande" onClick={() => window.print()}>
-        <IconeImpressora />
-        Gerar Cartão de Geladeira
-      </BotaoPrincipal>
-      <CartaoGeladeira plano={plano} itens={itens} contatos={contatos} />
-    </div>
+    <Coluna tela="plano">
+      {seletor}
+      <PlanoCasa
+        casa={casa}
+        aoMudar={aoMudar}
+        aoAbrirQuartos={abrirQuartos}
+        aoGerarPlano={gerarPlano}
+        aoTrocarCasa={() => salvarVinculo(null)}
+      />
+    </Coluna>
   )
 }
