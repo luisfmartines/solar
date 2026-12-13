@@ -26,6 +26,9 @@ function itensPadrao(plano: DadosPlano) {
   return itens.filter(([, , mostrar = true]) => mostrar).map(([id, texto]) => ({ id: PREFIXO + id, texto }))
 }
 
+// Item do simulador que diz o mesmo que o item padrão "Sacar R$ … em dinheiro".
+const DINHEIRO_SIMULADOR = 'Sacar dinheiro em espécie'
+
 const normalizar = (texto: string) => texto.trim().toLocaleLowerCase('pt-BR')
 
 /** Inclui, atualiza e retira os itens padrão conforme a calculadora, sem mexer nos demais nem nas marcações. */
@@ -54,5 +57,18 @@ export function sincronizarChecklist(lista: ItemChecklist[], plano: DadosPlano):
   }
 
   salvarJSON(CHAVE_MARCADOS, [...marcados])
-  return nova
+  return juntarDinheiro(nova)
+}
+
+/** Fica só o item padrão, que tem o valor calculado; ele herda a marcação e o selo "Do simulador". */
+function juntarDinheiro(lista: ItemChecklist[]): ItemChecklist[] {
+  const repetido = lista.find((item) => item.origem === 'simulador' && item.texto === DINHEIRO_SIMULADOR)
+  if (!repetido) return lista
+  return lista
+    .filter((item) => item !== repetido)
+    .map((item) =>
+      item.id === `${PREFIXO}dinheiro`
+        ? { ...item, feito: item.feito || repetido.feito, origem: 'simulador' }
+        : item,
+    )
 }
