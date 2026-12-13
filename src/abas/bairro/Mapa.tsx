@@ -55,10 +55,11 @@ function AjusteImagem() {
     const ajustar = (inicio: boolean) => {
       mapa.invalidateSize({ pan: false })
       const minimo = zoomCobrir(mapa)
-      mapa.setMinZoom(minimo)
       if (inicio) mapa.setView(LIMITES.getCenter(), minimo, { animate: false })
       else if (mapa.getZoom() < minimo) mapa.setZoom(minimo, { animate: false })
       else mapa.panInsideBounds(LIMITES, { animate: false })
+      // por último: com o zoom abaixo do mínimo, setMinZoom faria um zoom animado, que quebra se o mapa sair da tela
+      mapa.setMinZoom(minimo)
     }
     ajustar(true)
     const observador = new ResizeObserver(() => ajustar(false))

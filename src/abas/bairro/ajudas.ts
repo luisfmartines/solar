@@ -33,6 +33,9 @@ function exemplos(): Ajuda[] {
   return base.map(([modo, tipo, rua], i) => ({ id: `exemplo-${i}`, modo, tipo, rua, criadoEm, doUsuario: false }))
 }
 
+// crypto.randomUUID não existe em http:// fora do localhost (ex.: testar no celular pelo IP)
+const novoId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
+
 export function useAjudas() {
   const [ajudas, setAjudas] = useState<Ajuda[]>(() => {
     const salvas = lerJSON<Ajuda[] | null>(CHAVE, null)
@@ -54,7 +57,7 @@ export function useAjudas() {
   return {
     ajudas,
     publicar: (a: Omit<Ajuda, 'id' | 'criadoEm' | 'doUsuario'>) =>
-      mudar([{ ...a, id: crypto.randomUUID(), criadoEm: Date.now(), doUsuario: true }, ...ajudas]),
+      mudar([{ ...a, id: novoId(), criadoEm: Date.now(), doUsuario: true }, ...ajudas]),
     remover: (id: string) => mudar(ajudas.filter((a) => a.id !== id)),
   }
 }
