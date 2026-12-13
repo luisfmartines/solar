@@ -12,12 +12,14 @@ import { NovoCard, RedeAjuda } from './Rede'
 type Filtro = 'todos' | TipoPonto
 type Vista = 'mapa' | 'rede'
 
-const FILTROS: Filtro[] = ['todos', 'energia', 'agua', 'farmacia', 'abrigo']
+const FILTROS: Filtro[] = ['todos', 'energia', 'agua', 'farmacia', 'hospital', 'oxigenio', 'abrigo']
 
 const COR_ICONE_FILTRO: Record<TipoPonto, string> = {
   energia: 'text-pin-energia-ink',
   agua: 'text-pin-agua-ink',
   farmacia: 'text-pin-farmacia-ink',
+  hospital: 'text-red-ink',
+  oxigenio: 'text-ink',
   abrigo: 'text-pin-abrigo-ink',
 }
 
@@ -28,7 +30,7 @@ function Filtros({ filtro, aoMudar, telaCheia }: { filtro: Filtro; aoMudar: (f: 
       aria-label="Filtros do mapa"
       className={
         telaCheia
-          ? 'absolute top-4 right-4 left-4 z-[1000] flex flex-wrap gap-2'
+          ? 'absolute top-4 right-4 left-4 z-[1000] flex gap-2 overflow-x-auto'
           : 'flex shrink-0 gap-2 overflow-x-auto px-5'
       }
     >

@@ -10,6 +10,8 @@ const CORES: Record<TipoPonto, { borda: string; icone: string }> = {
   energia: { borda: '#E0A000', icone: '#7A5500' },
   agua: { borda: '#3B82B5', icone: '#245F87' },
   farmacia: { borda: '#3F8F55', icone: '#2C6B3D' },
+  hospital: { borda: '#A3261C', icone: '#A3261C' },
+  oxigenio: { borda: '#685F57', icone: '#2B2724' },
   abrigo: { borda: '#EE8A3C', icone: '#9A4A10' },
 }
 

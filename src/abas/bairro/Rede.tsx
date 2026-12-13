@@ -38,6 +38,25 @@ const TIPOS: Record<TipoAjuda, { rotulo: string; icone: ReactNode }> = {
       </>
     ),
   },
+  // Tipos da casa de idosos: mesmo traço (24px, stroke 2) dos ícones acima.
+  voluntario: {
+    rotulo: 'Voluntário para a casa',
+    icone: (
+      <>
+        <circle cx="12" cy="7" r="3.5" />
+        <path d="M5 21a7 7 0 0 1 14 0" />
+      </>
+    ),
+  },
+  diesel: {
+    rotulo: 'Diesel para gerador',
+    icone: <path d="M6 3h8l4 4v14H6zM9 3v3h4M12 11c1.5 2 2.5 3.2 2.5 4.5a2.5 2.5 0 0 1-5 0c0-1.3 1-2.5 2.5-4.5z" />,
+  },
+  oxigenio: { rotulo: 'Cilindro de oxigênio', icone: <path d="M9 7h6v13H9zM10 7V4h4v3" /> },
+  gelo: {
+    rotulo: 'Gelo para remédios',
+    icone: <path d="M12 2v20M4 7l16 10M20 7L4 17M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5" />,
+  },
 }
 const ORDEM_TIPOS = Object.keys(TIPOS) as TipoAjuda[]
 
